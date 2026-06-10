@@ -1,0 +1,948 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Neo · 白天困在工位，夜里把灵魂放回宇宙</title>
+    <!--
+      Huashu-design direction:
+      - Japanese healing style, animated.
+      - Neo is an ordinary office worker with an unruly soul.
+      - Selected titles:
+        1. 现实缝隙勘探员
+        2. 工位逃逸计划发起人
+        3. 情绪气象站临时站长
+      - Visual: quiet night desk, window to soft cosmos, clouds, train, stars, floating notes.
+      - Animation is gentle and CSS-only: no loud motion, no external asset dependency.
+    -->
+    <style>
+      :root {
+        --paper: #fbf7ec;
+        --paper-2: #fffdf7;
+        --ink: #29332f;
+        --muted: #738078;
+        --line: #dce2d8;
+        --macha: #a8bf9f;
+        --macha-deep: #607965;
+        --sky: #b9d6df;
+        --night: #6f83a4;
+        --lilac: #c7bfdc;
+        --apricot: #e8bfa8;
+        --cream: #f0e4cc;
+        --shadow: 0 24px 70px rgba(41, 51, 47, 0.11);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        overflow-x: hidden;
+        background:
+          radial-gradient(circle at 12% 8%, rgba(185, 214, 223, 0.45), transparent 32%),
+          radial-gradient(circle at 86% 10%, rgba(232, 191, 168, 0.32), transparent 30%),
+          linear-gradient(180deg, #fbf7ec 0%, #eef5ef 52%, #f8f0e7 100%);
+        color: var(--ink);
+        font-family:
+          ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+          "Hiragino Sans", "Yu Gothic", "Segoe UI", "Microsoft YaHei", sans-serif;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 16px clamp(20px, 5vw, 72px);
+        border-bottom: 1px solid rgba(220, 226, 216, 0.85);
+        background: rgba(251, 247, 236, 0.86);
+        backdrop-filter: blur(18px);
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 780;
+      }
+
+      .mark {
+        display: grid;
+        width: 36px;
+        height: 36px;
+        place-items: center;
+        border-radius: 12px;
+        background: linear-gradient(145deg, #fffdf7, #deeadf);
+        color: var(--macha-deep);
+        box-shadow: 0 10px 28px rgba(96, 121, 101, 0.14);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .nav-links a:hover {
+        color: var(--macha-deep);
+      }
+
+      .hero {
+        display: grid;
+        min-height: calc(100vh - 69px);
+        grid-template-columns: minmax(0, 0.52fr) minmax(380px, 0.48fr);
+        align-items: center;
+        gap: clamp(36px, 7vw, 92px);
+        padding: clamp(48px, 8vw, 96px) clamp(20px, 5vw, 72px);
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0 0 22px;
+        color: var(--macha-deep);
+        font-size: 14px;
+        font-weight: 740;
+      }
+
+      .eyebrow::before {
+        content: "";
+        width: 32px;
+        height: 1px;
+        background: var(--macha-deep);
+      }
+
+      h1 {
+        max-width: 780px;
+        margin: 0;
+        font-size: clamp(42px, 6.2vw, 88px);
+        line-height: 1.07;
+        letter-spacing: 0;
+      }
+
+      .hero-copy {
+        max-width: 650px;
+        margin: 26px 0 0;
+        color: var(--muted);
+        font-size: clamp(18px, 2vw, 22px);
+        line-height: 1.86;
+        overflow-wrap: anywhere;
+      }
+
+      .hero-copy span {
+        display: block;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+        word-break: break-all;
+      }
+
+      .roles {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 28px;
+      }
+
+      .role {
+        border: 1px solid rgba(96, 121, 101, 0.2);
+        border-radius: 999px;
+        padding: 9px 13px;
+        background: rgba(255, 253, 247, 0.76);
+        color: var(--macha-deep);
+        font-size: 14px;
+        font-weight: 720;
+        box-shadow: 0 8px 24px rgba(41, 51, 47, 0.06);
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 34px;
+      }
+
+      .button {
+        display: inline-flex;
+        min-height: 46px;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid rgba(96, 121, 101, 0.24);
+        border-radius: 999px;
+        padding: 0 18px;
+        background: rgba(255, 253, 247, 0.78);
+        color: var(--ink);
+        font-size: 15px;
+        font-weight: 720;
+        box-shadow: 0 10px 26px rgba(41, 51, 47, 0.08);
+      }
+
+      .button.primary {
+        border-color: transparent;
+        background: var(--macha-deep);
+        color: var(--paper-2);
+      }
+
+      .scene {
+        position: relative;
+        min-height: 620px;
+      }
+
+      .room {
+        position: absolute;
+        inset: 5% 0 0;
+        overflow: hidden;
+        border: 1px solid rgba(96, 121, 101, 0.18);
+        border-radius: 34px;
+        background:
+          linear-gradient(180deg, rgba(255, 253, 247, 0.96), rgba(240, 228, 204, 0.92)),
+          var(--paper-2);
+        box-shadow: var(--shadow);
+      }
+
+      .window {
+        position: absolute;
+        left: 10%;
+        top: 9%;
+        width: 80%;
+        height: 43%;
+        overflow: hidden;
+        border: 10px solid #f5efe0;
+        border-radius: 26px;
+        background:
+          linear-gradient(180deg, #657a9f 0%, #91b4c2 58%, #f0d7bd 100%);
+        box-shadow: inset 0 0 0 1px rgba(41, 51, 47, 0.08);
+      }
+
+      .moon {
+        position: absolute;
+        top: 26px;
+        right: 58px;
+        width: 66px;
+        height: 66px;
+        border-radius: 50%;
+        background: #fff5c8;
+        box-shadow: 0 0 34px rgba(255, 245, 200, 0.75);
+        animation: breathe 5.6s ease-in-out infinite;
+      }
+
+      .star {
+        position: absolute;
+        width: 3px;
+        height: 3px;
+        border-radius: 50%;
+        background: rgba(255, 253, 247, 0.88);
+        animation: twinkle 4s ease-in-out infinite;
+      }
+
+      .star.s1 {
+        left: 18%;
+        top: 26%;
+      }
+
+      .star.s2 {
+        left: 36%;
+        top: 18%;
+        animation-delay: 1.2s;
+      }
+
+      .star.s3 {
+        right: 28%;
+        top: 36%;
+        animation-delay: 2.1s;
+      }
+
+      .cloud {
+        position: absolute;
+        bottom: 34px;
+        width: 190px;
+        height: 46px;
+        border-radius: 999px;
+        background: rgba(255, 253, 247, 0.72);
+        filter: blur(0.2px);
+        animation: cloud-drift 24s linear infinite;
+      }
+
+      .cloud::before,
+      .cloud::after {
+        position: absolute;
+        content: "";
+        border-radius: 50%;
+        background: inherit;
+      }
+
+      .cloud::before {
+        left: 28px;
+        top: -22px;
+        width: 72px;
+        height: 72px;
+      }
+
+      .cloud::after {
+        right: 32px;
+        top: -14px;
+        width: 58px;
+        height: 58px;
+      }
+
+      .cloud.c1 {
+        left: -220px;
+      }
+
+      .cloud.c2 {
+        bottom: 72px;
+        left: -300px;
+        width: 150px;
+        opacity: 0.56;
+        animation-delay: -10s;
+        animation-duration: 31s;
+      }
+
+      .train {
+        position: absolute;
+        left: -180px;
+        bottom: 18px;
+        width: 170px;
+        height: 32px;
+        border-radius: 14px;
+        background: rgba(255, 253, 247, 0.72);
+        box-shadow: 0 0 18px rgba(255, 253, 247, 0.38);
+        animation: train-pass 18s linear infinite;
+      }
+
+      .train::before {
+        position: absolute;
+        inset: 9px 20px;
+        content: "";
+        border-radius: 999px;
+        background: repeating-linear-gradient(
+          90deg,
+          rgba(111, 131, 164, 0.78) 0 16px,
+          transparent 16px 27px
+        );
+      }
+
+      .desk {
+        position: absolute;
+        left: 8%;
+        right: 8%;
+        bottom: 9%;
+        height: 24%;
+        border-radius: 24px;
+        background: linear-gradient(180deg, #e3caa6, #caa982);
+        box-shadow: 0 -8px 24px rgba(41, 51, 47, 0.05);
+      }
+
+      .laptop {
+        position: absolute;
+        left: 28%;
+        bottom: 22%;
+        width: 44%;
+        height: 19%;
+        border-radius: 14px 14px 6px 6px;
+        background: #586879;
+        box-shadow: 0 12px 24px rgba(41, 51, 47, 0.14);
+      }
+
+      .laptop::before {
+        position: absolute;
+        inset: 14px;
+        content: "";
+        border-radius: 9px;
+        background:
+          linear-gradient(120deg, rgba(185, 214, 223, 0.78), rgba(199, 191, 220, 0.64)),
+          #8099aa;
+      }
+
+      .mug {
+        position: absolute;
+        right: 18%;
+        bottom: 24%;
+        width: 46px;
+        height: 56px;
+        border-radius: 0 0 18px 18px;
+        background: #fff8eb;
+        box-shadow: 0 8px 18px rgba(41, 51, 47, 0.1);
+      }
+
+      .mug::after {
+        position: absolute;
+        right: -15px;
+        top: 13px;
+        width: 18px;
+        height: 24px;
+        content: "";
+        border: 5px solid #fff8eb;
+        border-left: 0;
+        border-radius: 0 999px 999px 0;
+      }
+
+      .note-paper {
+        position: absolute;
+        width: 62px;
+        height: 46px;
+        border-radius: 10px;
+        background: #fff2bf;
+        box-shadow: 0 10px 22px rgba(41, 51, 47, 0.11);
+        animation: float-note 5.8s ease-in-out infinite;
+      }
+
+      .note-paper.n1 {
+        left: 14%;
+        bottom: 30%;
+        transform: rotate(-8deg);
+      }
+
+      .note-paper.n2 {
+        right: 15%;
+        top: 54%;
+        width: 52px;
+        height: 40px;
+        background: #e8f1ea;
+        animation-delay: -2s;
+      }
+
+      .caption-card {
+        position: absolute;
+        left: 4%;
+        bottom: 0;
+        width: min(92%, 410px);
+        border: 1px solid rgba(96, 121, 101, 0.18);
+        border-radius: 24px;
+        padding: 20px;
+        background: rgba(255, 253, 247, 0.88);
+        box-shadow: 0 18px 48px rgba(41, 51, 47, 0.12);
+        backdrop-filter: blur(14px);
+      }
+
+      .caption-card strong {
+        display: block;
+        margin-bottom: 7px;
+        color: var(--macha-deep);
+      }
+
+      .caption-card p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      main {
+        display: grid;
+        gap: 1px;
+        background: rgba(220, 226, 216, 0.88);
+      }
+
+      section {
+        background: rgba(251, 247, 236, 0.94);
+        padding: clamp(52px, 8vw, 96px) clamp(20px, 5vw, 72px);
+      }
+
+      .section-head {
+        display: grid;
+        grid-template-columns: minmax(0, 0.38fr) minmax(0, 0.62fr);
+        gap: clamp(24px, 6vw, 86px);
+        margin-bottom: 38px;
+      }
+
+      h2 {
+        margin: 0;
+        font-size: clamp(32px, 5vw, 64px);
+        line-height: 1.12;
+        letter-spacing: 0;
+      }
+
+      .lead {
+        margin: 0;
+        color: var(--muted);
+        font-size: 18px;
+        line-height: 1.86;
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .card {
+        min-height: 250px;
+        border: 1px solid rgba(96, 121, 101, 0.16);
+        border-radius: 26px;
+        padding: 24px;
+        background: var(--paper-2);
+        box-shadow: 0 16px 46px rgba(41, 51, 47, 0.07);
+      }
+
+      .card:nth-child(2) {
+        background: #eef5ef;
+      }
+
+      .card:nth-child(3) {
+        background: #f7eee8;
+      }
+
+      .index {
+        color: var(--macha-deep);
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      h3 {
+        margin: 12px 0 10px;
+        font-size: 24px;
+        line-height: 1.28;
+        letter-spacing: 0;
+      }
+
+      .card p,
+      .letter p,
+      .route p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.76;
+      }
+
+      .routes {
+        background: #f1f6f2;
+      }
+
+      .route-list {
+        display: grid;
+        gap: 14px;
+      }
+
+      .route {
+        display: grid;
+        grid-template-columns: 130px minmax(0, 1fr);
+        gap: 22px;
+        align-items: center;
+        border: 1px solid rgba(96, 121, 101, 0.16);
+        border-radius: 26px;
+        padding: 20px;
+        background: rgba(255, 253, 247, 0.82);
+      }
+
+      .route-icon {
+        display: grid;
+        aspect-ratio: 1;
+        place-items: center;
+        border-radius: 28px;
+        background:
+          radial-gradient(circle at 36% 32%, rgba(255, 253, 247, 0.85), transparent 22%),
+          linear-gradient(135deg, var(--sky), var(--lilac));
+        color: var(--paper-2);
+        font-size: 42px;
+        box-shadow: 0 14px 35px rgba(111, 131, 164, 0.18);
+      }
+
+      .route:nth-child(2) .route-icon {
+        background:
+          radial-gradient(circle at 64% 30%, rgba(255, 253, 247, 0.75), transparent 18%),
+          linear-gradient(135deg, var(--apricot), var(--cream));
+      }
+
+      .route:nth-child(3) .route-icon {
+        background:
+          radial-gradient(circle at 50% 42%, rgba(255, 253, 247, 0.8), transparent 18%),
+          linear-gradient(135deg, var(--macha), var(--sky));
+      }
+
+      .letter {
+        display: grid;
+        grid-template-columns: minmax(0, 0.52fr) minmax(320px, 0.48fr);
+        gap: clamp(26px, 6vw, 72px);
+        align-items: center;
+        background: #5f736a;
+        color: var(--paper-2);
+      }
+
+      .letter .lead,
+      .letter p {
+        color: rgba(255, 253, 247, 0.8);
+      }
+
+      .letter-card {
+        border: 1px solid rgba(255, 253, 247, 0.22);
+        border-radius: 30px;
+        padding: clamp(24px, 4vw, 42px);
+        background: rgba(255, 253, 247, 0.09);
+      }
+
+      .letter-card p + p {
+        margin-top: 18px;
+      }
+
+      .contact {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 28px;
+        align-items: end;
+      }
+
+      .contact-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 12px;
+      }
+
+      footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 24px clamp(20px, 5vw, 72px);
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      @keyframes cloud-drift {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(780px);
+        }
+      }
+
+      @keyframes train-pass {
+        0%,
+        35% {
+          transform: translateX(0);
+          opacity: 0;
+        }
+        45% {
+          opacity: 1;
+        }
+        82% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateX(820px);
+          opacity: 0;
+        }
+      }
+
+      @keyframes twinkle {
+        0%,
+        100% {
+          opacity: 0.35;
+          transform: scale(0.8);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1.25);
+        }
+      }
+
+      @keyframes breathe {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.06);
+        }
+      }
+
+      @keyframes float-note {
+        0%,
+        100% {
+          transform: translateY(0) rotate(-8deg);
+        }
+        50% {
+          transform: translateY(-12px) rotate(-3deg);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.001ms !important;
+          animation-iteration-count: 1 !important;
+          scroll-behavior: auto !important;
+        }
+      }
+
+      @media (max-width: 980px) {
+        .hero,
+        .section-head,
+        .letter,
+        .contact {
+          grid-template-columns: 1fr;
+        }
+
+        .scene {
+          min-height: 540px;
+        }
+
+        .cards {
+          grid-template-columns: 1fr;
+        }
+
+        .contact-links {
+          justify-content: flex-start;
+        }
+      }
+
+      @media (max-width: 680px) {
+        .nav {
+          position: static;
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .nav-links {
+          width: 100%;
+          overflow-x: auto;
+          padding-bottom: 4px;
+        }
+
+        h1 {
+          max-width: 100%;
+          font-size: 34px;
+          line-height: 1.16;
+          overflow-wrap: anywhere;
+          word-break: keep-all;
+        }
+
+        .hero {
+          display: block;
+          min-height: auto;
+          padding-top: 42px;
+          padding-inline: 24px;
+          max-width: 100vw;
+          overflow: hidden;
+        }
+
+        .hero > div {
+          width: 100%;
+          max-width: 100%;
+          min-width: 0;
+        }
+
+        .hero-copy {
+          display: block;
+          width: min(100%, calc(100vw - 48px));
+          max-width: calc(100vw - 48px);
+          font-size: 17px;
+          line-height: 1.82;
+          overflow-wrap: anywhere;
+          word-break: break-all;
+        }
+
+        .hero-copy span + span {
+          margin-top: 6px;
+        }
+
+        .roles,
+        .actions {
+          max-width: 100%;
+        }
+
+        .scene {
+          min-height: 430px;
+        }
+
+        .window {
+          left: 7%;
+          width: 86%;
+        }
+
+        .caption-card {
+          left: 6%;
+          width: 88%;
+        }
+
+        .route {
+          grid-template-columns: 1fr;
+        }
+
+        .route-icon {
+          width: 112px;
+        }
+
+        footer {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="nav" aria-label="主导航">
+      <a class="brand" href="#">
+        <span class="mark">N</span>
+        <span>Neo</span>
+      </a>
+      <div class="nav-links">
+        <a href="#roles">身份</a>
+        <a href="#routes">逃逸路线</a>
+        <a href="#letter">短笺</a>
+        <a href="#contact">联络</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div>
+        <p class="eyebrow">普通打工人的精神避难所</p>
+        <h1>白天困在工位，夜里把灵魂放回宇宙。</h1>
+        <p class="hero-copy">
+          <span>Neo 是一个普通的打工人。</span>
+          <span>会打卡，会回消息，也会在会议里点头。</span>
+          <span>但他的灵魂不太听话。</span>
+          <span>总想从现实的缝隙里钻出去。</span>
+          <span>去一个更有风、更有光的地方。</span>
+          <span>去一个允许想象力乱跑的地方。</span>
+        </p>
+        <div class="roles">
+          <span class="role">现实缝隙勘探员</span>
+          <span class="role">工位逃逸计划发起人</span>
+          <span class="role">情绪气象站临时站长</span>
+        </div>
+        <div class="actions">
+          <a class="button primary" href="#routes">查看逃逸路线</a>
+          <a class="button" href="#letter">读一封短笺</a>
+        </div>
+      </div>
+
+      <div class="scene" aria-label="夜晚工位通往宇宙的动态治愈场景">
+        <div class="room">
+          <div class="window">
+            <div class="moon"></div>
+            <span class="star s1"></span>
+            <span class="star s2"></span>
+            <span class="star s3"></span>
+            <div class="cloud c1"></div>
+            <div class="cloud c2"></div>
+            <div class="train"></div>
+          </div>
+          <div class="desk"></div>
+          <div class="laptop"></div>
+          <div class="mug"></div>
+          <div class="note-paper n1"></div>
+          <div class="note-paper n2"></div>
+        </div>
+        <div class="caption-card">
+          <strong>今晚的情绪天气</strong>
+          <p>低压正在散开，想象力有微弱上升气流。适合下班后发呆、听歌、给心里那颗星球浇水。</p>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="roles">
+        <div class="section-head">
+          <h2>三个不太正式的抬头</h2>
+          <p class="lead">
+            Neo 没有很厉害的头衔，只有一些悄悄抵抗现实变硬的方法。
+            这些名字像贴在心里的便利贴，提醒他别把自己完全交给日程表。
+          </p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <span class="index">01 / Gap Explorer</span>
+            <h3>现实缝隙勘探员</h3>
+            <p>在通勤、工位、便利店灯光和深夜电梯里，寻找一点还没有被现实占满的空隙。</p>
+          </article>
+          <article class="card">
+            <span class="index">02 / Desk Escape</span>
+            <h3>工位逃逸计划发起人</h3>
+            <p>不一定真的离开，但会在心里画路线图：从待办事项旁边，绕到月亮背面。</p>
+          </article>
+          <article class="card">
+            <span class="index">03 / Weather Station</span>
+            <h3>情绪气象站临时站长</h3>
+            <p>记录疲惫、低压、晴间多云和突然出现的微光。坏天气也可以被温柔命名。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="routes" id="routes">
+        <div class="section-head">
+          <h2>下班后的逃逸路线</h2>
+          <p class="lead">
+            逃避不总是懦弱。有时候，它只是灵魂在说：这里太窄了，我需要换一口空气。
+            Neo 的逃逸路线不通往远方，只通往一个更活的自己。
+          </p>
+        </div>
+        <div class="route-list">
+          <article class="route">
+            <div class="route-icon">月</div>
+            <div>
+              <h3>路线 A：把电脑合上三分钟</h3>
+              <p>让屏幕里的世界先黑下来。听见房间自己的声音，再决定今天还要不要继续用力。</p>
+            </div>
+          </article>
+          <article class="route">
+            <div class="route-icon">海</div>
+            <div>
+              <h3>路线 B：给无聊取一个奇怪的名字</h3>
+              <p>当日子变得像复印件，就给它画一条边框，写上“云层通勤实验第 47 次”。</p>
+            </div>
+          </article>
+          <article class="route">
+            <div class="route-icon">风</div>
+            <div>
+              <h3>路线 C：保留一块不解释的地方</h3>
+              <p>不是所有想象都需要立刻变成价值。心里有一片野地，本身就已经很好。</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="letter" id="letter">
+        <div>
+          <h2>给同样想逃一下的人</h2>
+          <p class="lead">
+            如果你也常常觉得自己被现实压扁，又不甘心只做一个合格零件，
+            可以在这里停一会儿。我们不一定马上自由，但可以先把心里的窗户打开。
+          </p>
+        </div>
+        <div class="letter-card">
+          <p>
+            愿你今天有一个很小的出口：一首歌，一阵风，一段没人催你的路，
+            或者一个突然冒出来、没有用但很亮的念头。
+          </p>
+          <p>
+            愿你的灵魂偶尔不守规矩。它不是在捣乱，只是在提醒你：
+            除了完成任务，你还可以继续生长。
+          </p>
+        </div>
+      </section>
+
+      <section class="contact" id="contact">
+        <div>
+          <h2>如果你也在现实里打卡，在心里出走。</h2>
+          <p class="lead">
+            可以把你的想法、疲惫、梦、或一个还没成形的小宇宙发来。
+          </p>
+        </div>
+        <div class="contact-links">
+          <a class="button primary" href="mailto:hello@neo.invalid">hello@neo.invalid</a>
+          <a class="button" href="#">@neo.weather</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Neo · 现实缝隙勘探员</span>
+      <span>愿每个工位旁边，都藏着一扇通往宇宙的窗。</span>
+    </footer>
+  </body>
+</html>
